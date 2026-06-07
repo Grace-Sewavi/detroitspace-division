@@ -1,5 +1,11 @@
-body{
+*{
     margin:0;
+    padding:0;
+    box-sizing:border-box;
+    /* font-family:Arial, Helvetica, sans-serif; */
+}
+
+body{
     min-height:100vh;
     overflow-x:hidden;
 }
@@ -8,9 +14,11 @@ body{
     width:100%;
     min-height:100vh;
     padding:40px 20px;
-    text-align:center;
 
-    /* Full-page abstract background */
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
     background:
     radial-gradient(circle at 20% 10%, #8f95d1 0 12%, transparent 13%),
     radial-gradient(circle at 70% 8%, #2f1f84 0 18%, transparent 19%),
@@ -21,36 +29,37 @@ body{
     radial-gradient(circle at 15% 60%, #3f8a6f 0 15%, transparent 16%),
     radial-gradient(circle at 55% 85%, #8f95d1 0 15%, transparent 16%),
     linear-gradient(180deg,#1d145c,#2a246f);
-
-    display:flex;
-    flex-direction:column;
-    align-items:center;
 }
 
+/* PROFILE */
+
 .profile{
-    margin-top:50px;
+    text-align:center;
+    margin-top:30px;
 }
 
 .profile img{
     width:140px;
     height:140px;
     border-radius:50%;
-    border:5px solid white;
+    border:5px solid #fff;
     object-fit:cover;
 }
 
 .profile h1{
-    color:white;
+    color:#fff;
     margin-top:15px;
-    font-size:42px;
-    font-weight:bold;
+    font-size:clamp(2rem, 5vw, 3.5rem);
+    font-weight:700;
 }
 
 .profile p{
-    color:white;
-    font-size:22px;
-    margin-top:5px;
+    color:#fff;
+    font-size:clamp(1rem, 2vw, 1.5rem);
+    margin-top:8px;
 }
+
+/* LINKS */
 
 .links{
     width:100%;
@@ -60,9 +69,9 @@ body{
 
 .link-card{
     width:100%;
-    background:white;
+    background:#fff;
     border-radius:18px;
-    padding:22px;
+    padding:20px 25px;
     margin-bottom:20px;
 
     display:flex;
@@ -72,12 +81,12 @@ body{
     text-decoration:none;
     color:#222;
 
-    box-shadow:0 4px 10px rgba(0,0,0,.15);
     transition:.3s;
+    box-shadow:0 4px 15px rgba(0,0,0,.15);
 }
 
 .link-card:hover{
-    transform:translateY(-3px);
+    transform:translateY(-4px);
 }
 
 .left{
@@ -87,31 +96,33 @@ body{
 }
 
 .icon{
+    font-size:2rem;
     width:50px;
     text-align:center;
-    font-size:35px;
 }
 
 .link-text{
-    font-size:22px;
-    font-weight:500;
+    font-size:1.3rem;
+    font-weight:600;
 }
 
 .menu{
-    color:#666;
-    font-size:20px;
+    font-size:1.2rem;
+    color:#777;
 }
 
+/* SOCIAL ICONS */
+
 .socials{
-    margin-top:40px;
     display:flex;
     justify-content:center;
-    gap:35px;
+    gap:30px;
+    margin:40px 0;
 }
 
 .socials a{
-    color:white;
-    font-size:40px;
+    color:#fff;
+    font-size:2.3rem;
     transition:.3s;
 }
 
@@ -119,6 +130,60 @@ body{
     transform:scale(1.15);
 }
 
+/* TABLETS */
+
+@media (max-width:768px){
+
+    .profile img{
+        width:120px;
+        height:120px;
+    }
+
+    .link-card{
+        padding:18px;
+    }
+
+    .link-text{
+        font-size:1.1rem;
+    }
+
+    .icon{
+        font-size:1.7rem;
+    }
+}
+
+/* MOBILE PHONES */
+
+@media (max-width:480px){
+
+    .container{
+        padding:25px 15px;
+    }
+
+    .profile img{
+        width:100px;
+        height:100px;
+    }
+
+    .left{
+        gap:15px;
+    }
+
+    .icon{
+        width:40px;
+        font-size:1.5rem;
+    }
+
+    .link-text{
+        font-size:1rem;
+    }
+
+    .socials a{
+        font-size:2rem;
+    }
+}
+
 .heading{
     color: white;
+    text-align: center;
 }
